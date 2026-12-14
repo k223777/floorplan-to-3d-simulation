@@ -124,13 +124,13 @@ body.ffs .pad{bottom:max(18px,env(safe-area-inset-bottom));right:max(18px,env(sa
 <div>
 <h2>高度怎麼算</h2>
 <div class="inp">
-<label for="hF">樓層高度（樓板面到樓板面）</label><input id="hF" type="number" step="0.05" min="2.8" max="4.2" value="3.25">
+<label for="hF">樓層高度（樓板面到樓板面）</label><input id="hF" type="number" step="0.05" min="2.8" max="4.2" value="3.20">
 <label for="hS">結構樓板厚</label><input id="hS" type="number" step="0.01" min="0.1" max="0.3" value="0.15">
 <label for="hT">地坪完成面（石英磚＋砂漿）</label><input id="hT" type="number" step="0.01" min="0" max="0.15" value="0.05">
 <label for="hB">大樑深（含樓板）</label><input id="hB" type="number" step="0.05" min="0.4" max="1.2" value="0.75">
 <label for="hb">小樑深（含樓板）</label><input id="hb" type="number" step="0.05" min="0.3" max="0.9" value="0.55">
 </div>
-<p class="note">預設值是推估：建照載明 27 層、簷高 90.35 m，扣掉一樓大廳挑高後，標準層約 3.2–3.3 m，這裡用 3.25 m。拿到實際數字後改這裡，場景和淨高會一起更新。</p>
+<p class="note">銷售手冊和契約都沒寫樓層高度，3.20 m 是參考較早的都更計畫草稿剖面圖（標準層每層 320 cm，總高 90.5 m 與建照相同），之後可能有調整，請以建商最新圖說為準。樓板厚、地坪完成面和樑深都是依一般 RC 住宅大樓推估，拿到結構圖後改這裡，場景和淨高會一起更新。</p>
 </div>
 <div>
 <div class="nums">
@@ -172,7 +172,7 @@ body.ffs .pad{bottom:max(18px,env(safe-area-inset-bottom));right:max(18px,env(sa
 <li><b>改兩房：主臥約 11.9 m²（3.6 坪），小房約 7.1 m²（2.1 坪）。</b>大面窗那間往下延伸到原本書房入口和走道前段，門改到走道前端；書房和臥室三打通成主臥，從臥室三的門進出，陽台也在主臥裡。雙人床放在原臥室三、靠左牆、床頭朝南，一進門就是約 1.3 m 寬的空地；往原書房那段要從床邊和牆之間的 55 cm 通過，這是雙人床（152 cm）能留的最大寬度，換 4.5 尺床可多出約 15 cm。原本兩組衣櫃改成 35 cm 深的書架；原書房那段放書桌和書架，右側留約 1 m 的路走到陽台。小房當書房兼遊戲間：窗下書桌、左牆單人沙發床、右牆電視櫃，中間留約 84 cm 走道。推估的小樑剛好在原隔間上方，打通後會露在主臥中間，約 2.65 m 高。這道牆是否為輕隔間、能不能拆，要以結構圖確認，並在客變期限內向建商提出。</li>
 <li><b>維持三房時床很緊。</b>臥室三進深 2.00 m，188 cm 雙人床床尾只剩約 12 cm；大面窗那間橫放雙人床，床尾離牆約 8 cm。</li>
 </ol>
-<p class="src">資料來源：晴空大地銷售手冊（標準層平面圖、傢俱配置圖、建材設備表）、建造執照（地上 27 層、建物高度 90.5 m、簷高 90.35 m）。樑的位置與深度、梯廳的鄰戶門位置未見於上述資料，為示意或推估。</p>
+<p class="src">資料來源：晴空大地銷售手冊（標準層平面圖、傢俱配置圖、建材設備表）、建造執照（地上 27 層、建物高度 90.5 m、簷高 90.35 m）；樓層高度參考較早的都更計畫草稿（縱向剖面圖），以較新資料為準。樑的位置與深度、梯廳的鄰戶門位置未見於上述資料，為示意或推估。</p>
 </section>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
@@ -180,7 +180,7 @@ body.ffs .pad{bottom:max(18px,env(safe-area-inset-bottom));right:max(18px,env(sa
 <script>
 {
 const CX=2.08,CZ=5.95,$=s=>document.querySelector(s),PI=Math.PI;
-const P={F:3.25,S:0.15,T:0.05,B:0.75,b:0.55};
+const P={F:3.20,S:0.15,T:0.05,B:0.75,b:0.55};
 const H=()=>{const Hc=P.F-P.S-P.T,top=P.F-P.T;return{Hc,top,bB:top-P.B,bb:top-P.b}};
 const LOBBY_H=2.7;
 // ---------- plan data (meters; X across, Z depth from balcony edge) ----------
